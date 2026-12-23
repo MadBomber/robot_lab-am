@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### Fixed
+
+- Error messages from the `am` command and the daemon are printed even when Ruby warnings are off (`RUBYOPT=-W0`). They used `Kernel#warn`, so a mistyped command or a failed inference gave no explanation.
+
 ### Changed
 
 - **The default model is now `qwen4-35b-a3b-mlx`** (was `qwen/qwen3.8-27b`). It needs Apple Silicon and about 32 GB of memory when loaded. Set `model` or `RLAM_MODEL` to keep using another model.

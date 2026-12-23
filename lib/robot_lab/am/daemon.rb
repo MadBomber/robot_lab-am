@@ -101,7 +101,7 @@ module RobotLab
         intent_writer.write(inferrer.infer(window, repo: @repo))
         @dirty = false
       rescue StandardError => e
-        warn "[robot_lab-am] inference failed: #{e.class}: #{e.message}"
+        Am.report "[robot_lab-am] inference failed: #{e.class}: #{e.message}"
       ensure
         @last_inference_at = now
       end

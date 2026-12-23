@@ -35,6 +35,12 @@ module RobotLab
       def reset_config!
         @config = nil
       end
+
+      # Prints a message for the user on stderr. Not Kernel#warn, which prints
+      # nothing when warnings are off (RUBYOPT=-W0), and these are not warnings.
+      def report(message)
+        $stderr.puts message # rubocop:disable Style/StderrPuts
+      end
     end
   end
 end

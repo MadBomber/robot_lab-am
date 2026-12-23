@@ -29,14 +29,14 @@ module RobotLab
         return puts(usage) if command.nil? || %w[--help -h].include?(command)
 
         unless COMMANDS.include?(command)
-          warn "Unknown command: #{command.inspect}"
-          warn usage
+          Am.report "Unknown command: #{command.inspect}"
+          Am.report usage
           exit 1
         end
 
         dispatch(command, parse_options(argv[1..]))
       rescue Error => e
-        warn e.message
+        Am.report e.message
         exit 1
       end
 

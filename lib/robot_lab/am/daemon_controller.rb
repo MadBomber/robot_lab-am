@@ -115,8 +115,8 @@ module RobotLab
         daemon_factory.call.run
         0
       rescue StandardError => e
-        warn "[robot_lab-am] daemon crashed: #{e.class}: #{e.message}"
-        warn e.backtrace.join("\n") if e.backtrace
+        Am.report "[robot_lab-am] daemon crashed: #{e.class}: #{e.message}"
+        Am.report e.backtrace.join("\n") if e.backtrace
         1
       end
 
