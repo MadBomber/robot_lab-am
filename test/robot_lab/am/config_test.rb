@@ -23,7 +23,7 @@ module RobotLab
         config = Config.new
 
         assert_equal :openai, config.provider
-        assert_equal "qwen/qwen3.8-27b", config.model
+        assert_equal "qwen4-35b-a3b-mlx", config.model
         assert_equal "http://localhost:1234/v1", config.api_base
         assert_equal 15, config.interval
         assert_equal 300, config.debounce
@@ -54,7 +54,7 @@ module RobotLab
         config = Config.new(interval: nil, model: nil, debounce: 42)
 
         assert_equal 15, config.interval
-        assert_equal "qwen/qwen3.8-27b", config.model
+        assert_equal "qwen4-35b-a3b-mlx", config.model
         assert_equal 42, config.debounce
       end
 

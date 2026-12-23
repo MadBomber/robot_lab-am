@@ -12,7 +12,7 @@ module RobotLab
         inferrer = Inferrer.new(config: Config.new)
 
         assert_equal :openai, inferrer.send(:provider)
-        assert_equal "qwen/qwen3.8-27b", inferrer.send(:model)
+        assert_equal "qwen4-35b-a3b-mlx", inferrer.send(:model)
         assert_equal "http://localhost:1234/v1", inferrer.send(:config).api_base
       end
 

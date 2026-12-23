@@ -86,13 +86,13 @@ The user config file uses flat keys:
 # ~/.config/robot_lab_am/robot_lab_am.yml
 interval: 30
 debounce: 600
-model: qwen/qwen3.8-27b
+model: qwen4-35b-a3b-mlx
 ```
 
 | Setting | Default | Env var | Meaning |
 |---------|---------|---------|---------|
 | `provider` | `openai` | `RLAM_PROVIDER` | RubyLLM provider for inference |
-| `model` | `qwen/qwen3.8-27b` | `RLAM_MODEL` | Model name |
+| `model` | `qwen4-35b-a3b-mlx` | `RLAM_MODEL` | Model name |
 | `api_base` | `http://localhost:1234/v1` | `RLAM_API_BASE` | OpenAI-compatible server URL (applied to the `openai` provider) |
 | `api_key` | *(none)* | `RLAM_API_KEY` | API key — see [API keys](#api-keys) below |
 | `interval` | `15` | `RLAM_INTERVAL` | Seconds between daemon polls |

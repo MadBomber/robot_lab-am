@@ -29,7 +29,7 @@ your activity log is summarized entirely on your own machine:
 lms server start    # serves http://localhost:1234/v1
 ```
 
-The default model is `qwen/qwen3.8-27b`. To use a different local server or
+The default model is `qwen4-35b-a3b-mlx`. To use a different local server or
 model, set it once in your config file:
 
 ```yaml

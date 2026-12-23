@@ -2,6 +2,8 @@
 
 ### Changed
 
+- **The default model is now `qwen4-35b-a3b-mlx`** (was `qwen/qwen3.8-27b`). It needs Apple Silicon and about 32 GB of memory when loaded. Set `model` or `RLAM_MODEL` to keep using another model.
+
 - **Minimum Ruby raised to 4.0.9.** `required_ruby_version` is now `>= 4.0.9` (was `>= 3.2.0`), and a `.ruby-version` file pins development to 4.0.9.
 
 - **Standalone: dropped the robot_lab dependency.** Inference is a one-shot

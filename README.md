@@ -72,7 +72,7 @@ lowest to highest precedence:
 | Variable | Default | Meaning |
 |----------|---------|---------|
 | `RLAM_PROVIDER` | `openai` | RubyLLM provider used for inference |
-| `RLAM_MODEL` | `qwen/qwen3.8-27b` | Model name |
+| `RLAM_MODEL` | `qwen4-35b-a3b-mlx` | Model name |
 | `RLAM_API_BASE` | `http://localhost:1234/v1` | OpenAI-compatible server URL (applied to the `openai` provider) |
 | `RLAM_API_KEY` | *(none)* | API key; unset falls back to the provider's own env var, then a placeholder (fine for LM Studio) |
 | `RLAM_INTERVAL` | `15` | Seconds between daemon watcher polls |

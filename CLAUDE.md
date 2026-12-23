@@ -57,7 +57,7 @@ bin/am install|uninstall       # manage the launchd agent plist
   not SQLite — the only consumer is an LLM summarization pass, not ad
   hoc queries.
 - **Inference model**: local, not hosted. `Inferrer` defaults to
-  `provider: :openai` / `model: "qwen/qwen3.8-27b"` against LM Studio's
+  `provider: :openai` / `model: "qwen4-35b-a3b-mlx"` against LM Studio's
   OpenAI-compatible server (`lms server start`, `localhost:1234/v1`) —
   explicitly not Anthropic. Your own activity log shouldn't have to
   leave the machine, or need an API key, just to be summarized.

@@ -1,6 +1,6 @@
 defaults:
   provider: openai                                   # RubyLLM provider for inference
-  model: qwen/qwen3.8-27b                            # local model served by LM Studio
+  model: qwen4-35b-a3b-mlx                           # local model served by LM Studio
   api_base: http://localhost:1234/v1                 # OpenAI-compatible local server
   api_key: null                                      # null = provider env var, or none (local)
   interval: 15                                       # seconds between daemon watcher polls
