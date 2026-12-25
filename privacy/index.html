@@ -812,11 +812,71 @@ The <code>Redactor</code> masks credential-shaped values in every event summary
 <li><code>key</code> / <code>token</code> / <code>secret</code> / <code>password</code> / <code>credential</code> <strong>assignments</strong> —
   <code>export MY_TOKEN=…</code>, <code>password: …</code>, <code>api_key =&gt; …</code> (value masked, name kept)</li>
 <li><strong>Bearer tokens</strong> — <code>Authorization: Bearer …</code></li>
-<li><strong>Well-known token formats</strong> wherever they appear — OpenAI (<code>sk-…</code>), AWS
-  (<code>AKIA…</code>), GitHub (<code>ghp_…</code>, <code>github_pat_…</code>), Slack (<code>xoxb-…</code>)</li>
+<li>
+<p><strong>Well-known token formats</strong> wherever they appear, with or without a label:</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Shapes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI, Anthropic</td>
+<td><code>sk-…</code></td>
+</tr>
+<tr>
+<td>AWS</td>
+<td><code>AKIA…</code>, <code>ASIA…</code></td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td><code>ghp_…</code>, <code>gho_…</code>, <code>ghu_…</code>, <code>ghs_…</code>, <code>ghr_…</code>, <code>github_pat_…</code></td>
+</tr>
+<tr>
+<td>GitLab</td>
+<td><code>glpat-…</code>, <code>glrt-…</code>, <code>gldt-…</code> and the other <code>gl…-</code> tokens</td>
+</tr>
+<tr>
+<td>Slack</td>
+<td><code>xoxb-…</code> and the other <code>xox</code> tokens, <code>xapp-…</code></td>
+</tr>
+<tr>
+<td>Stripe</td>
+<td><code>sk_live_…</code>, <code>sk_test_…</code>, <code>rk_live_…</code>, <code>rk_test_…</code>, <code>whsec_…</code></td>
+</tr>
+<tr>
+<td>Google</td>
+<td><code>AIza…</code>, <code>GOCSPX-…</code>, <code>ya29.…</code></td>
+</tr>
+<tr>
+<td>HuggingFace, npm, SendGrid</td>
+<td><code>hf_…</code>, <code>npm_…</code>, <code>SG.…</code></td>
+</tr>
+<tr>
+<td>JWT</td>
+<td><code>eyJ…</code></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Private keys</strong> — a PEM or PGP <code>-----BEGIN … PRIVATE KEY-----</code> block, through
+  its <code>END</code> line. With no <code>END</code> line, everything after <code>BEGIN</code> is masked</p>
+</li>
+<li><strong>Passwords in connection strings</strong> — only the password is masked; the
+  scheme, user and host stay readable</li>
 </ul>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>export ANTHROPIC_API_KEY=sk-ant-abc123…   →   export ANTHROPIC_API_KEY=[REDACTED]
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>psql postgres://bob:hunter2@db/app        →   psql postgres://bob:[REDACTED]@db/app
 </span></code></pre></div>
+<p>Claude Code messages are redacted first and cut to 500 characters second, so a
+secret on the boundary is not left half visible. Git SHAs, hex digests, UUIDs
+and URLs without a password are left alone.</p>
+<p>Events are redacted as they are collected. Lines already in <code>events.jsonl</code> are
+not rewritten, so after upgrading, delete that file if an older version may
+have stored a secret in it.</p>
 <div class="admonition warning">
 <p class="admonition-title">Conservative by design — not a guarantee</p>
 <p>Redaction is pattern-based. It catches the common shapes of leaked
