@@ -44,12 +44,37 @@ The `Redactor` masks credential-shaped values in every event summary
 - `key` / `token` / `secret` / `password` / `credential` **assignments** —
   `export MY_TOKEN=…`, `password: …`, `api_key => …` (value masked, name kept)
 - **Bearer tokens** — `Authorization: Bearer …`
-- **Well-known token formats** wherever they appear — OpenAI (`sk-…`), AWS
-  (`AKIA…`), GitHub (`ghp_…`, `github_pat_…`), Slack (`xoxb-…`)
+- **Well-known token formats** wherever they appear, with or without a label:
+
+    | Provider | Shapes |
+    |----------|--------|
+    | OpenAI, Anthropic | `sk-…` |
+    | AWS | `AKIA…`, `ASIA…` |
+    | GitHub | `ghp_…`, `gho_…`, `ghu_…`, `ghs_…`, `ghr_…`, `github_pat_…` |
+    | GitLab | `glpat-…`, `glrt-…`, `gldt-…` and the other `gl…-` tokens |
+    | Slack | `xoxb-…` and the other `xox` tokens, `xapp-…` |
+    | Stripe | `sk_live_…`, `sk_test_…`, `rk_live_…`, `rk_test_…`, `whsec_…` |
+    | Google | `AIza…`, `GOCSPX-…`, `ya29.…` |
+    | HuggingFace, npm, SendGrid | `hf_…`, `npm_…`, `SG.…` |
+    | JWT | `eyJ…` |
+
+- **Private keys** — a PEM or PGP `-----BEGIN … PRIVATE KEY-----` block, through
+  its `END` line. With no `END` line, everything after `BEGIN` is masked
+- **Passwords in connection strings** — only the password is masked; the
+  scheme, user and host stay readable
 
 ```text
 export ANTHROPIC_API_KEY=sk-ant-abc123…   →   export ANTHROPIC_API_KEY=[REDACTED]
+psql postgres://bob:hunter2@db/app        →   psql postgres://bob:[REDACTED]@db/app
 ```
+
+Claude Code messages are redacted first and cut to 500 characters second, so a
+secret on the boundary is not left half visible. Git SHAs, hex digests, UUIDs
+and URLs without a password are left alone.
+
+Events are redacted as they are collected. Lines already in `events.jsonl` are
+not rewritten, so after upgrading, delete that file if an older version may
+have stored a secret in it.
 
 !!! warning "Conservative by design — not a guarantee"
     Redaction is pattern-based. It catches the common shapes of leaked

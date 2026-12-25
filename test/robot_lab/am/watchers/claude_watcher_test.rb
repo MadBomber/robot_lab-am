@@ -34,6 +34,24 @@ module RobotLab
           end
         end
 
+        def test_summary_is_cut_to_the_limit
+          summary = ClaudeWatcher.new(repo: "/repo").send(:summarize, " #{"a" * 600} ")
+
+          assert_equal "a" * ClaudeWatcher::SUMMARY_LIMIT, summary
+        end
+
+        def test_secrets_straddling_the_limit_are_masked_before_the_cut
+          watcher = ClaudeWatcher.new(repo: "/repo")
+          padding = "#{"a" * 480} "
+
+          ["postgres://bob:#{"hunter2" * 5}@db.example.com/app", "ghp_#{"a1B2" * 9}"].each do |secret|
+            summary = watcher.send(:summarize, padding + secret)
+
+            refute_match(/hunter2|a1B2/, summary)
+            assert_operator summary.length, :<=, ClaudeWatcher::SUMMARY_LIMIT
+          end
+        end
+
         private
 
         def transcript_lines

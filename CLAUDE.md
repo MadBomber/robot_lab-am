@@ -85,8 +85,11 @@ bin/am install|uninstall       # manage the launchd agent plist
   `--debounce` seconds (default 300). A failed inference (LLM down) is
   retried on the same debounce, and never kills the daemon.
 - **Redaction**: `Redactor` masks credential-shaped values (key/token/
-  secret/password assignments, bearer tokens, well-known token formats)
-  before any event is stored or sent to the LLM.
+  secret/password assignments, bearer tokens, well-known token formats,
+  JWTs, private-key blocks, connection-string passwords) before any event
+  is stored or sent to the LLM. A watcher that shortens its text must
+  redact before it cuts (`ClaudeWatcher#summarize`), because half a secret
+  no longer matches its pattern. New patterns must stay linear on long input.
 - **Dedupe**: `Collector` fingerprints events against the existing
   `events.jsonl`, so repeated snapshots/daemon restarts never duplicate
   log lines. `wip` events dedupe on summary (their timestamps are

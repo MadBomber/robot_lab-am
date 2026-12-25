@@ -10,6 +10,7 @@ module RobotLab
       # source per ARCHITECTURE.md — already on disk, no new instrumentation.
       class ClaudeWatcher
         PROJECTS_DIR = File.expand_path("~/.claude/projects")
+        SUMMARY_LIMIT = 500
 
         def initialize(repo:, limit: 20, projects_dir: PROJECTS_DIR)
           @repo = File.expand_path(repo)
@@ -62,9 +63,15 @@ module RobotLab
           return nil if text.nil? || text.strip.empty?
 
           Event.new(timestamp: record["timestamp"], repo: @repo, source: "claude_code",
-                    kind: "user_message", summary: text.strip[0, 500])
+                    kind: "user_message", summary: summarize(text))
         rescue JSON::ParserError
           nil
+        end
+
+        # Redacts before cutting: a secret that straddles the limit would lose
+        # the part that makes it recognizable, and its first half would leak.
+        def summarize(text)
+          Redactor.redact(text.strip)[0, SUMMARY_LIMIT]
         end
 
         # Only plain text blocks count as "the human said something" — this
