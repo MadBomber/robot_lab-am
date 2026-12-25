@@ -2,6 +2,9 @@
 
 ### Fixed
 
+- `Redactor` masks secrets that appear without a label such as `token=` in front of them. New shapes: GitLab, Stripe, Google, HuggingFace, npm and SendGrid keys, JWTs, PEM and PGP private-key blocks (also when flattened to one line or cut short), and the password in a connection string (`postgres://user:[REDACTED]@host/db`). It also catches temporary AWS keys (`ASIA…`), more Slack token types, and GitHub tokens followed by `_`, `-` or `.`, which it missed before. Events already in `events.jsonl` are not rewritten.
+- `Redactor` masks the whole secret in `key: -----BEGIN … PRIVATE KEY-----` and `token: Bearer …`. It masked only the first word after the label.
+- Claude Code messages are redacted before they are cut to 500 characters. A secret that straddled the cut could leave its first half in the event log.
 - Error messages from the `am` command and the daemon are printed even when Ruby warnings are off (`RUBYOPT=-W0`). They used `Kernel#warn`, so a mistyped command or a failed inference gave no explanation.
 
 ### Changed
